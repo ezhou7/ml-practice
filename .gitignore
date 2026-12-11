@@ -1,1 +1,15 @@
+# C
 build/
+*.o
+*.so
+*.dylib
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# outputs
+*.png
