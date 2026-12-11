@@ -6,7 +6,7 @@
 float float_l1_dist(const float *v1, const float *v2, size_t n) {
     float sum = 0;
     for (size_t i = 0; i < n; i++) {
-        sum += fabs(v1[i] - v2[i]);
+        sum += fabsf(v1[i] - v2[i]);
     }
 
     return sum;
@@ -19,7 +19,7 @@ float float_l2_dist(const float *v1, const float *v2, size_t n) {
         sum += intermediate * intermediate;
     }
 
-    return sqrt(sum);
+    return sqrtf(sum);
 }
 
 float float_cos_dist(const float *v1, const float *v2, size_t n) {
@@ -30,5 +30,5 @@ float float_cos_dist(const float *v1, const float *v2, size_t n) {
         v2_magnitude += v2[i] * v2[i];
     }
 
-    return 1 - dotprod / (sqrt(v1_magnitude) * sqrt(v2_magnitude));
+    return 1 - dotprod / (sqrtf(v1_magnitude) * sqrtf(v2_magnitude));
 }
