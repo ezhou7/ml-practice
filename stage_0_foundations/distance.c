@@ -3,44 +3,32 @@
 
 #include "distance.h"
 
-float int_vec_l1(FloatVector v1, FloatVector v2) {
-    if (v1.length != v2.length) {
-        return -1;
-    }
-
+float float_l1_dist(const float *v1, const float *v2, size_t n) {
     float sum = 0;
-    for (size_t i = 0; i < v1.length; i++) {
-        sum += fabs(v1.a[i] - v2.a[i]);
+    for (size_t i = 0; i < n; i++) {
+        sum += fabs(v1[i] - v2[i]);
     }
 
     return sum;
 }
 
-float int_vec_l2(FloatVector v1, FloatVector v2) {
-    if (v1.length != v2.length) {
-        return -1;
-    }
-
+float float_l2_dist(const float *v1, const float *v2, size_t n) {
     float sum = 0;
-    for (size_t i = 0; i < v1.length; i++) {
-        float intermediate = v1.a[i] - v2.a[i];
+    for (size_t i = 0; i < n; i++) {
+        float intermediate = v1[i] - v2[i];
         sum += intermediate * intermediate;
     }
 
     return sqrt(sum);
 }
 
-float int_vec_cos(FloatVector v1, FloatVector v2) {
-    if (v1.length != v2.length) {
-        return -1;
-    }
-
+float float_cos_dist(const float *v1, const float *v2, size_t n) {
     float dotprod = 0, v1_magnitude = 0, v2_magnitude = 0;
-    for (size_t i = 0; i < v1.length; i++) {
-        dotprod += v1.a[i] * v2.a[i];
-        v1_magnitude += v1.a[i] * v1.a[i];
-        v2_magnitude += v2.a[i] * v2.a[i];
+    for (size_t i = 0; i < n; i++) {
+        dotprod += v1[i] * v2[i];
+        v1_magnitude += v1[i] * v1[i];
+        v2_magnitude += v2[i] * v2[i];
     }
 
-    return 1 - dotprod / (v1_magnitude * v2_magnitude);
+    return 1 - dotprod / (sqrt(v1_magnitude) * sqrt(v2_magnitude));
 }

@@ -3,8 +3,8 @@
 
 #include "../data_structures/vector.h"
 
-float int_vec_l1(FloatVector v1, FloatVector v2);
-float int_vec_l2(FloatVector v1, FloatVector v2);
-float int_vec_cos(FloatVector v1, FloatVector v2);
+float float_l1_dist(const float *v1, const float *v2, size_t n);
+float float_l2_dist(const float *v1, const float *v2, size_t n);
+float float_cos_dist(const float *v1, const float *v2, size_t n);
 
 #endif
