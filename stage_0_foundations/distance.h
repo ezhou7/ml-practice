@@ -1,11 +1,10 @@
-#ifndef distance_h
+#ifndef DISTANCE_H
+#define DISTANCE_H
 
 #include "../data_structures/vector.h"
 
-#define SIZEOF_INT sizeof(int)
-
-int int_vec_l1(IntVector v1, IntVector v2);
-int int_vec_l2(IntVector v1, IntVector v2);
-int int_vec_cos(IntVector v1, IntVector v2);
+float int_vec_l1(FloatVector v1, FloatVector v2);
+float int_vec_l2(FloatVector v1, FloatVector v2);
+float int_vec_cos(FloatVector v1, FloatVector v2);
 
 #endif

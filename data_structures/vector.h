@@ -1,9 +1,12 @@
-#ifndef vector_h
+#ifndef VECTOR_H
+#define VECTOR_H
+
+#include <stddef.h>
 
 typedef struct {
-    int *a;
+    float *a;
     size_t length;
 
-} IntVector;
+} FloatVector;
 
 #endif
