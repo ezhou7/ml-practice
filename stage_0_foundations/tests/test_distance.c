@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <math.h>
-#include <assert.h>
 
 #include "../distance.h"
 
@@ -12,6 +11,14 @@ static int failures = 0;
     if (fabs(a_ - e_) > (tol)) { \
         fprintf(stderr, "%s:%d: %s = %g, expected %g\n", \
                 __FILE__, __LINE__, #actual, a_, e_); \
+        failures++; \
+    } \
+} while (0)
+
+#define CHECK(condition) do { \
+    if (!(condition)) { \
+        fprintf(stderr, "%s:%d: %s = false\n", \
+                __FILE__, __LINE__, #condition); \
         failures++; \
     } \
 } while (0)
@@ -60,7 +67,7 @@ static void test_cos_with_zero_magnitudes_is_nan(void) {
     float a[] = {0, 0}, b[] = {0, 0};
 
     float cos_dist = float_cos_dist(a, b, 2);
-    assert(isnan(cos_dist));
+    CHECK(isnan(cos_dist));
 }
 
 int main(void) {
