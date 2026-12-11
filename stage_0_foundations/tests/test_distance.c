@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <math.h>
+#include <assert.h>
 
 #include "../distance.h"
 
@@ -55,6 +56,13 @@ static void test_cos_green(void) {
     CHECK_CLOSE(cos_dist, 0.005063, 1E-6);
 }
 
+static void test_cos_with_zero_magnitudes_is_nan(void) {
+    float a[] = {0, 0}, b[] = {0, 0};
+
+    float cos_dist = float_cos_dist(a, b, 2);
+    assert(isnan(cos_dist));
+}
+
 int main(void) {
     test_float_l1_dist_green();
     test_float_l2_dist_green();
@@ -62,6 +70,7 @@ int main(void) {
     test_cos_parallel_is_zero();
     test_cos_orthogonal_is_one();
     test_cos_green();
+    test_cos_with_zero_magnitudes_is_nan();
 
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);

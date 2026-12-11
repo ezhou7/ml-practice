@@ -30,5 +30,10 @@ float float_cos_dist(const float *v1, const float *v2, size_t n) {
         v2_magnitude += v2[i] * v2[i];
     }
 
-    return 1 - dotprod / (sqrtf(v1_magnitude) * sqrtf(v2_magnitude));
+    float denom = sqrtf(v1_magnitude) * sqrtf(v2_magnitude);
+    if (denom == 0.0) {
+        return NAN;
+    }
+
+    return 1 - dotprod / denom;
 }
