@@ -15,10 +15,15 @@ def main():
         query = rng.standard_normal(size=(n, 1, d))
         keys = rng.standard_normal(size=(n, 16, d))
         dots = (query * keys).sum(axis=-1)
-        print(dots.shape)
-        softmax_dots = softmax(dots)
-        softmax_dots_scaled = softmax(dots / math.sqrt(d))
-        print(f"d={d} softmax - unscaled={np.max(softmax_dots)} scaled={np.max(softmax_dots_scaled)}")
+        unnormalized = softmax(dots, axis=-1)
+        normalized = softmax(dots / math.sqrt(d), axis=-1)
+        print(f"d={d} softmax - unscaled={np.max(unnormalized, axis=-1).mean()} scaled={np.max(normalized, axis=-1).mean()}")
+        ax.hist(np.max(normalized, axis=-1), bins=100, density=True, histtype="step", label=f"d={d}")
+
+    ax.set_xlabel("Distribution of maximum softmax values")
+    ax.set_ylabel("density")
+    ax.legend()
+    fig.savefig("dot_spread.png", dpi=150)
 
 
 if __name__ == "__main__":
