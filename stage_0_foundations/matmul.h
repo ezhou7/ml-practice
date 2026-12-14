@@ -4,6 +4,6 @@
 #include <stddef.h>
 #include <math.h>
 
-void matmul(const float *m1, const float *m2, const float *out, int m, int n);
+void matmul2d(size_t m, size_t n, const float m1[m][n], const float m2[m][n], float out[m][n]);
 
 #endif
