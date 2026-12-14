@@ -18,13 +18,13 @@ def main():
         ax.hist(dots, bins=100, density=True, histtype="step", label=f"d={d}")
         softmax_dots = softmax(dots)
         softmax_dots_scaled = softmax(dots / math.sqrt(d))
-        print(f"d={d} unscaled softmax={np.max(softmax_dots)}")
-        print(f"d={d} scaled softmax={np.max(softmax_dots_scaled)}")
+        print(f"d={d} softmax - unscaled={np.max(softmax_dots)} scaled={np.max(softmax_dots_scaled)}")
+        
     
     ax.set_xlabel("dot product a·b")
     ax.set_ylabel("density")
     ax.legend()
-    fig.savefig("sqrt_dot_spread.png", dpi=150)
+    fig.savefig("dot_spread.png", dpi=150)
 
 
 if __name__ == "__main__":
