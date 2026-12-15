@@ -2,8 +2,7 @@
 #define MATMUL
 
 #include <stddef.h>
-#include <math.h>
 
-void matmul2d(size_t m, size_t n, const float m1[m][n], const float m2[m][n], float out[m][n]);
+void matmul2d(const float *m1, const float *m2, float *out, size_t m, size_t p, size_t n);
 
 #endif

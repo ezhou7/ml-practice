@@ -1,37 +1,36 @@
 #include <stdio.h>
+#include <math.h>
 
 #include "../matmul.h"
 
 static int failures = 0;
 
-#define CHECK_CLOSE(actual, expected, tol) do { \
-    double a_ = (actual), e_ = (expected); \
-    if (fabs(a_ - e_) > (tol)) { \
-        fprintf(stderr, "%s:%d: %s = %g, expected %g\n", \
-                __FILE__, __LINE__, #actual, a_, e_); \
-        failures++; \
-    } \
-} while (0)
+static void check_matrix(const char *name, const float *actual, const float *expected,
+                         size_t rows, size_t cols, float tol) {
+    for (size_t i = 0; i < rows; i++)
+        for (size_t j = 0; j < cols; j++) {
+            float a = actual[i * cols + j], e = expected[i * cols + j];
+            if (fabsf(a - e) > tol) {
+                fprintf(stderr, "%s: C[%zu][%zu] = %g, expected %g\n", name, i, j, a, e);
+                failures++;
+            }
+        }
+}
 
-void test_matmul2d_green(void) {
-    int m = 2, n = 3;
-    float m1[][3] = {
-        {1, 2, 3},
-        {4, 5, 6}
-    };
-    float m2[][3] = {
-        {7, 8, 9},
-        {10, 11, 12}
-    };
-    float out[2][3];
+static void test_matmul_2x3_by_3x2(void) {
+    int m = 2, p = 3, n = 2;
+    float m1[] = {1, 2, 3, 4, 5, 6};
+    float m2[] = {7, 8, 9, 10, 11, 12};
+    float out[4];
 
-    matmul2d(m, n, m1, m2, out);
+    float expected[] = {58, 64, 139, 154};
 
-
+    matmul2d(m1, m2, out, m, p, n);
+    check_matrix("2x3 by 3x2", out, expected, 2, 2, 1e-5f);
 }
 
 int main(void) {
-    test_matmul2d_green();
+    test_matmul_2x3_by_3x2();
 
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
