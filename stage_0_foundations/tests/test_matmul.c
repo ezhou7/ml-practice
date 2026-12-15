@@ -40,9 +40,25 @@ static void test_matmul2d_identity(void) {
     check_matrix("A times identity", C, A, 2, 3, 0.0f);
 }
 
+static void test_matmul2d_2x3_by_3x4(void) {
+    float A[] = {1, 2, 3,
+                 4, 5, 6};
+    float B[] = {7, 8, 9, 10,
+                 11, 12, 13, 14,
+                 15, 16, 17, 18};
+    float C[8];
+
+    float expected[] = {74, 80, 86, 92,
+                        173, 188, 203, 218};
+
+    matmul2d(A, B, C, 2, 3, 4);
+    check_matrix("2x3 by 3x4", C, expected, 2, 4, 0.0f);
+}
+
 int main(void) {
     test_matmul2d_2x3_by_3x2();
     test_matmul2d_identity();
+    test_matmul2d_2x3_by_3x4();
 
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
